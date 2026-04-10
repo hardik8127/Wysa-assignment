@@ -8,7 +8,15 @@ import { AppError } from "./services/flowService";
 
 const app = express();
 
-app.use(cors({ origin: ["http://localhost:5173", "http://localhost:3000"] }));
+app.use(cors({
+  origin: [
+    "http://localhost:5173",
+    "http://localhost:5174",
+    "http://localhost:3000",
+    "https://wysa-2b3b2867e618.herokuapp.com",
+    "https://wysa-conversation-app-45f1fdda9408.herokuapp.com",
+  ],
+}));
 app.use(express.json());
 
 app.get("/health", (_req: Request, res: Response) => {
